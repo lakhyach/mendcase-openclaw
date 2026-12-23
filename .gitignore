@@ -4,6 +4,7 @@ recordings/*.webm
 recordings/*.mp4
 recordings/*.png
 recordings/frames.txt
+recordings/demo-v2-frames/
 !recordings/.gitkeep
 output/*
 !output/.gitkeep
