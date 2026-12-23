@@ -1,0 +1,15 @@
+{
+  "id": "aster-air",
+  "title": "Aster A320 air purifier · intermittent fan",
+  "category": "Home appliance",
+  "receivedAt": "2026-12-23T08:30:00Z",
+  "request": "The fan stops after a few minutes. I bought this last winter and would like to know what I should send the service desk.",
+  "requiredEvidence": ["receipt", "warranty", "fault-log"],
+  "checks": [],
+  "evidence": [
+    { "id": "EV-104", "kind": "receipt", "label": "Retail receipt · Aster A320", "date": "2025-01-18", "content": "Receipt R-18402. Aster A320 Air Purifier, graphite. Purchase date 2025-01-18. Seller: Northline Home. Serial: AST-A320-8841. Total INR 12,490. Synthetic demonstration document." },
+    { "id": "EV-105", "kind": "warranty", "label": "Warranty card · 24-month limited cover", "date": "2025-01-18", "content": "Aster A320 Limited Warranty. Term: 24 months from documented purchase. Service inspection is required. Coverage depends on inspection and exclusions. Proof of purchase and readable product serial are requested. This card does not guarantee a repair or replacement." },
+    { "id": "EV-106", "kind": "fault-log", "label": "Owner fault notes · 19 Dec", "date": "2026-12-19", "content": "Owner notes: fan stops after approximately 6 minutes; display remains on; unit has not been opened. Observed 2026-12-19. No diagnostic result or cause confirmed." },
+    { "id": "EV-107", "kind": "service-checklist", "label": "Service desk intake checklist", "date": "2026-03-02", "content": "For first contact: product model, serial number, purchase date, brief symptom, and copy of purchase proof. Do not send passwords, payment card details, or unrelated personal documents." }
+  ]
+}

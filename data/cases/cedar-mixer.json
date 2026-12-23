@@ -1,0 +1,15 @@
+{
+  "id": "cedar-mixer",
+  "title": "Cedar CM-5 stand mixer · speed dial slips",
+  "category": "Kitchen appliance",
+  "receivedAt": "2026-12-23T08:30:00Z",
+  "request": "The dial skips between speeds 2 and 3. Can you help me prepare a clear first service request?",
+  "requiredEvidence": ["receipt", "warranty", "fault-log"],
+  "checks": [],
+  "evidence": [
+    { "id": "EV-201", "kind": "receipt", "label": "Receipt · Cedar CM-5", "date": "2026-05-09", "content": "Receipt C-99501. Cedar CM-5 stand mixer, ivory. Purchase date 2026-05-09. Serial: CM5-77A-031. Total INR 8,200. Synthetic demonstration document." },
+    { "id": "EV-202", "kind": "warranty", "label": "Warranty terms · one year", "date": "2026-05-09", "content": "Cedar CM-5 Limited Warranty. Term: 12 months from documented purchase. Service inspection is required. Coverage depends on inspection and exclusions. Proof of purchase and readable serial are requested. This document does not determine eligibility." },
+    { "id": "EV-203", "kind": "fault-log", "label": "Owner notes · 21 Dec", "date": "2026-12-21", "content": "Owner notes: speed selector slips between settings 2 and 3; motor noise otherwise unchanged. Observed 2026-12-21. No diagnostic result or cause confirmed." },
+    { "id": "EV-204", "kind": "service-checklist", "label": "Service desk intake checklist", "date": "2026-03-02", "content": "For first contact: model, serial, purchase date, concise symptom, and proof of purchase. Do not send passwords, card details, or unrelated personal documents." }
+  ]
+}
