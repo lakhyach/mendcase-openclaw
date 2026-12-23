@@ -15,6 +15,10 @@ The target problem is ordinary but messy: a household has a receipt, warranty ca
 
 The model does not get to mark the result safe by assertion. The local validator creates the packet and applies the final review state. Contradictions or instruction-like source content require human review.
 
+## Demo
+
+[Watch the fresh OpenClaw run walkthrough](https://github.com/lakhyach/mendcase-openclaw/releases/download/demo-v0.2.0/Mendcase-OpenClaw-Demo-v2.mp4). It is a time-compressed sequence of real before, active-review, and completed-review UI captures from one local run using fictional case records. The run stages a packet for human review; it does not submit a request or decide warranty coverage.
+
 ## Run locally
 
 Requirements:
