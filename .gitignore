@@ -2,6 +2,8 @@ node_modules/
 .runtime/
 recordings/*.webm
 recordings/*.mp4
+recordings/*.png
+recordings/frames.txt
 !recordings/.gitkeep
 output/*
 !output/.gitkeep
