@@ -3,132 +3,327 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1215">
+  <meta name="theme-color" content="#ececea">
+  <meta name="description" content="Mendcase local evidence room for preparing traceable appliance service requests.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>Mendcase — Evidence room</title>
   <style>
-    :root{color-scheme:dark;--ink:#0a1215;--panel:#101a1d;--panel2:#142024;--line:#26383a;--softline:#1b292c;--cream:#f0eee6;--muted:#8d9a98;--faint:#61706e;--brass:#c8a970;--brass2:#8b7042;--mint:#9cc9b9;--rose:#d98a75;--blue:#9bb7c1;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
-    *{box-sizing:border-box}html{background:var(--ink);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#253337 0%,#0a1215 55%);color:var(--cream);font-family:var(--sans);font-size:14px;letter-spacing:.005em}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.rail{border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(16,25,27,.94),rgba(9,16,18,.97));padding:27px 18px 20px;display:flex;flex-direction:column;gap:32px}.brand{display:flex;gap:11px;align-items:center}.seal{width:38px;height:38px;border:1px solid #6e6044;border-radius:50%;display:grid;place-items:center;color:var(--brass);font:15px var(--serif);position:relative}.seal:before{content:"";position:absolute;inset:5px;border:1px solid rgba(200,169,112,.32);border-radius:50%}.brand-name{font:600 17px var(--serif);letter-spacing:.11em}.brand-sub{font:9px var(--mono);color:var(--muted);letter-spacing:.21em;margin-top:3px}.rail-caption,.eyebrow{font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}.case-list{display:grid;gap:6px}.case-item{appearance:none;text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:12px 11px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}.case-item:hover{background:#172326;transform:translateX(2px)}.case-item[aria-current=true]{background:#172326;border-color:#3a4741;box-shadow:inset 2px 0 var(--brass)}.case-title{font-size:12px;line-height:1.4;font-weight:550}.case-type{font:9px var(--mono);letter-spacing:.12em;color:var(--muted);margin-top:6px;text-transform:uppercase}.rail-note{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:11px;line-height:1.6}.rail-note b{color:var(--cream);font-weight:500}.main{min-width:0;padding:0 34px 30px}.topbar{min-height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.top-meta{display:flex;align-items:center;gap:10px}.live-dot{width:7px;height:7px;border-radius:50%;background:#94c8aa;box-shadow:0 0 9px rgba(148,200,170,.7);animation:breath 2.2s ease-in-out infinite}.runtime-label{font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}.runtime-label strong{color:var(--cream);font-weight:500}.availability{border:1px solid var(--line);padding:6px 8px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;border-radius:4px}.hero{padding:27px 0 25px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.hero h1{font:400 clamp(28px,3.3vw,41px)/1.08 var(--serif);letter-spacing:-.025em;margin:8px 0 0}.hero p{max-width:590px;color:#aab4af;line-height:1.55;margin:12px 0 0;font-size:13px}.hero-index{font:10px var(--mono);line-height:1.7;text-align:right;color:var(--muted);white-space:nowrap}.hero-index span{color:var(--brass)}.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.86fr);gap:14px;align-items:start}.column{display:grid;gap:14px;min-width:0}.card{background:linear-gradient(145deg,rgba(19,30,33,.97),rgba(13,22,25,.96));border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.12)}.card-head{padding:15px 17px;border-bottom:1px solid var(--softline);display:flex;align-items:center;justify-content:space-between;gap:12px}.card-title{font-size:12px;font-weight:600;letter-spacing:.04em}.card-kicker{font:9px var(--mono);color:var(--muted);letter-spacing:.15em;text-transform:uppercase}.case-head{padding:20px 20px 17px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.case-head h2{font:400 22px var(--serif);margin:5px 0 0}.case-head p{color:#9aa7a3;margin:8px 0 0;line-height:1.55;font-size:12px}.case-status{white-space:nowrap;border:1px solid #394846;border-radius:5px;padding:7px 9px;color:var(--mint);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.evidence-list{padding:5px 16px 14px}.evidence{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 3px;border-bottom:1px solid var(--softline)}.evidence:last-child{border-bottom:0}.docmark{width:25px;height:31px;border:1px solid #596763;border-radius:3px;position:relative;background:linear-gradient(135deg,rgba(200,169,112,.13),transparent 55%)}.docmark:after{content:"";position:absolute;left:5px;right:5px;top:10px;height:1px;background:#586762;box-shadow:0 5px #586762,0 10px #586762}.ev-label{font-size:12px;font-weight:500}.ev-meta{font:9px var(--mono);color:var(--muted);margin-top:5px}.ev-id{font:9px var(--mono);color:var(--brass);letter-spacing:.05em}.mini-label{color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.15em}.run-card{padding:18px}.run-row{display:flex;align-items:center;justify-content:space-between;gap:15px}.run-title{font:400 20px var(--serif)}.run-copy{color:var(--muted);font-size:11px;line-height:1.55;margin:9px 0 16px;max-width:520px}.run-button{border:1px solid #9c8455;border-radius:5px;background:linear-gradient(135deg,#d2b77e,#a88d5d);color:#171b18;padding:11px 15px;font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer;box-shadow:0 7px 20px rgba(130,105,60,.12);transition:filter .2s,transform .2s}.run-button:hover{filter:brightness(1.08);transform:translateY(-1px)}.run-button:disabled{opacity:.55;cursor:wait;transform:none}.run-meta{font:9px var(--mono);color:var(--muted);text-align:right;line-height:1.8}.result-card{min-height:238px}.empty{padding:25px 18px 27px;color:var(--muted);font-size:12px;line-height:1.7}.empty-mark{font:30px var(--serif);color:#63716c;margin-bottom:5px}.report{padding:16px}.report-state{display:flex;align-items:center;gap:8px;color:var(--mint);font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase}.report-state.hold{color:var(--brass)}.report-state.reject{color:var(--rose)}.state-dot{width:7px;height:7px;border-radius:50%;background:currentColor}.report-summary{font:400 17px/1.4 var(--serif);margin:14px 0;color:#e7e3d9}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}.report-field{border:1px solid var(--softline);border-radius:5px;padding:9px 10px;min-width:0}.report-field label{display:block;font:9px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}.report-field strong{display:block;font-size:11px;font-weight:500;overflow-wrap:anywhere}.warning{border-left:2px solid var(--brass);padding:8px 10px;margin-top:8px;background:rgba(200,169,112,.06);color:#d5c7a7;font-size:11px;line-height:1.5}.question{padding:8px 10px;margin-top:7px;border:1px solid var(--softline);border-radius:5px;color:#b9c5c0;font-size:11px;line-height:1.5}.draft{white-space:pre-wrap;line-height:1.6;color:#c5cdc7;font-size:11px;border-top:1px solid var(--softline);margin-top:14px;padding-top:13px}.artifact{font:9px var(--mono);color:var(--muted);margin-top:13px;display:flex;justify-content:space-between;gap:8px}.artifact span{color:var(--mint)}.trace{padding:15px 16px}.trace-rail{display:grid;gap:0;margin-top:11px}.trace-step{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;min-height:38px;border-bottom:1px solid var(--softline);font-size:11px;color:#b9c3bf}.trace-step:last-child{border:0}.trace-dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--brass);box-shadow:0 0 0 3px rgba(200,169,112,.08)}.trace-step span:last-child{font:9px var(--mono);color:var(--muted)}.boundary{padding:15px 16px}.boundary-row{display:flex;gap:10px;align-items:flex-start;margin-top:10px;color:#a6b0ac;line-height:1.5;font-size:11px}.lock{color:var(--brass);font-size:14px;line-height:1.2}.footer{border-top:1px solid var(--line);margin-top:22px;padding:14px 1px 0;display:flex;justify-content:space-between;gap:20px;color:var(--faint);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.toast{position:fixed;bottom:18px;right:18px;max-width:360px;background:#1a2828;border:1px solid #526b60;border-radius:7px;padding:12px 14px;color:var(--cream);font-size:11px;box-shadow:0 15px 35px #0008;z-index:10}.hidden{display:none!important}.spinner{width:12px;height:12px;border:1.5px solid #524a38;border-top-color:#1c251f;border-radius:50%;display:inline-block;vertical-align:-2px;animation:spin .8s linear infinite;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}@keyframes breath{50%{opacity:.45;box-shadow:0 0 2px rgba(148,200,170,.2)}}
-    @media(max-width:1000px){.shell{grid-template-columns:205px minmax(0,1fr)}.main{padding:0 20px 24px}.workspace{grid-template-columns:minmax(0,1fr) minmax(280px,.82fr)}}@media(max-width:760px){.shell{display:block}.rail{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px;gap:12px}.brand{display:none}.rail-caption{display:none}.case-list{display:flex;overflow-x:auto;gap:7px;padding-bottom:2px}.case-item{min-width:205px;border-color:var(--line);padding:9px}.rail-note{display:none}.main{padding:0 14px 20px}.topbar{min-height:55px}.workspace{grid-template-columns:1fr}.hero{padding:21px 0}.hero-index{display:none}.run-row{align-items:flex-start;flex-direction:column}.run-meta{text-align:left}.case-head{padding:17px;flex-direction:column}.report-grid{grid-template-columns:1fr 1fr}.footer{flex-direction:column;gap:6px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    :root {
+      color-scheme: light;
+      --paper:#e9eae8; --surface:#fbfbfa; --surface-muted:#f3f4f2; --ink:#262a2a;
+      --muted:#747a79; --quiet:#989d9b; --line:#d5d8d6; --line-dark:#b9bfbc;
+      --signal:#dd5c35; --signal-soft:#f8e7e1; --teal:#667f7c; --green:#397b5b;
+      --amber:#b57a22; --red:#bb4d3d; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+      --sans:Arial,"Helvetica Neue",system-ui,sans-serif; --r:3px; --ease:cubic-bezier(.2,.7,.2,1);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden}
+    body{background:var(--paper);color:var(--ink);font:12px/1.45 var(--sans);letter-spacing:.005em}
+    button,input{font:inherit;color:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+    .app{height:100vh;height:100dvh;min-height:620px;display:grid;grid-template-rows:40px minmax(0,1fr);background:var(--paper)}
+    .topbar{display:grid;grid-template-columns:minmax(250px,1fr) auto minmax(270px,1fr);align-items:center;gap:18px;padding:0 15px;background:#f7f7f6;border-bottom:1px solid var(--line);z-index:5}
+    .top-left,.top-right{display:flex;align-items:center;gap:14px;min-width:0}
+    .window-dots{display:flex;gap:5px;flex:none}.window-dots i{width:8px;height:8px;border-radius:50%;display:block;background:#c7ccca}.window-dots i:first-child{background:#e87960}.window-dots i:nth-child(2){background:#e6b14f}.window-dots i:nth-child(3){background:#6eb47b}
+    .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#727876;font-size:10px}.crumb b{color:var(--ink);font-weight:600}
+    .top-center{display:flex;align-items:center;gap:12px;white-space:nowrap;font:9px var(--mono);letter-spacing:.07em;color:#727876}
+    .status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+    .top-right{justify-content:flex-end}
+    .search-wrap{height:26px;width:min(230px,38vw);display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;padding:0 8px}
+    .search-icon{font-size:14px;color:#7c8280}.search-wrap input{width:100%;border:0;outline:0;background:transparent;font-size:10px}
+    .alert-button{height:26px;border:0;background:var(--signal);color:white;padding:0 10px;text-transform:uppercase;font:700 9px var(--mono);letter-spacing:.05em}
+    .alert-button:hover{background:#c94b27}.alert-button .count{padding-left:8px;margin-left:8px;border-left:1px solid #ffffff66}
+    .body-grid{min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr)}
+    .side{min-height:0;background:#f8f8f7;border-right:1px solid var(--line);padding:14px 13px 12px;display:flex;flex-direction:column;gap:15px;overflow:auto}
+    .brand{display:flex;align-items:center;gap:9px;padding:2px 2px 13px;border-bottom:1px solid var(--line)}
+    .brand-mark{height:30px;width:30px;display:block;flex:none}
+    .brand-word{font-size:13px;line-height:1;font-weight:700;letter-spacing:.14em}.brand-sub{font:8px var(--mono);letter-spacing:.17em;color:var(--muted);margin-top:5px}
+    .section-label{display:flex;justify-content:space-between;align-items:center;color:#696f6d;font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase;margin:0 1px 7px}
+    .section-label span:last-child{color:#a1a6a4}
+    .command-nav{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+    .rail-link{height:25px;padding:0 6px;border:1px solid transparent;background:transparent;text-align:left;color:#6c7370;font:8px var(--mono);letter-spacing:.07em;text-transform:uppercase;transition:background .15s,border-color .15s,color .15s}
+    .rail-link:hover,.rail-link[aria-current=true]{background:#fff;border-color:var(--line);color:#343a38}
+    .rail-link[aria-current=true]::before{content:"";display:inline-block;width:5px;height:5px;margin:0 6px 1px 0;border-radius:50%;background:var(--signal)}
+    .case-list{display:grid;gap:4px}
+    .case-item{position:relative;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:8px 8px 8px 10px;min-height:48px;display:grid;grid-template-columns:25px minmax(0,1fr);gap:7px;align-items:start;transition:background .16s var(--ease),border-color .16s var(--ease)}
+    .case-item:hover{background:#f0f1ef;border-color:#e0e2df}
+    .case-item[aria-current=true]{background:white;border-color:var(--line);box-shadow:inset 2px 0 var(--signal)}
+    .case-number{font:9px var(--mono);color:#8a908e;padding-top:2px}
+    .case-title{font-size:10px;font-weight:600;line-height:1.35}
+    .case-type{display:block;font:8px var(--mono);color:#888e8c;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+    .layer-list{display:grid;gap:2px}
+    .layer-toggle{display:flex;align-items:center;gap:8px;min-height:25px;border:0;background:transparent;text-align:left;padding:2px 4px;font-size:9px;color:#59605e;text-transform:uppercase}
+    .layer-toggle:hover{color:var(--ink)}.checkmark{height:12px;width:12px;border:1px solid #c3c8c5;background:white;display:grid;place-items:center;color:white;font-size:9px}
+    .layer-toggle[aria-pressed=true] .checkmark{background:var(--signal);border-color:var(--signal)}
+    .side-footer{margin-top:auto;border-top:1px solid var(--line);padding:10px 2px 0;color:#818785;font-size:9px;line-height:1.55}
+    .side-footer strong{display:block;color:#525856;font:8px var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+    .main{min-width:0;min-height:0;padding:10px 12px 9px;display:grid;grid-template-rows:minmax(0,1fr) 174px 18px;gap:8px}
+    .field{position:relative;min-height:0;overflow:hidden;border:1px solid #d0d4d1;background:#e5e7e5}
+    .field-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .field-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 51%,#f1f2f020 0%,#ebedeb12 28%,#dfe2e012 100%);pointer-events:none}
+    .field-head{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 15px 9px;background:linear-gradient(90deg,#fafbf9ed,#f8f9f7d8);border-bottom:1px solid #d0d5d2;pointer-events:none}
+    .field-heading{font:700 9px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:#5f6664}
+    .field-heading strong{display:block;font:600 18px/1.15 var(--sans);letter-spacing:-.03em;color:#292d2c;text-transform:none;margin-top:5px}
+    .field-sub{font:8px var(--mono);letter-spacing:.06em;color:#727876;margin-top:4px}
+    .field-readout{text-align:right;font:8px/1.8 var(--mono);letter-spacing:.04em;color:#747a78}
+    .field-readout b{font-weight:500;color:#3f4644}
+    .reticle{position:absolute;left:50%;top:52%;width:min(240px,24vw);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #7079775c;border-radius:50%;z-index:1;pointer-events:none}
+    .reticle:before,.reticle:after{content:"";position:absolute;background:#6f77755c}
+    .reticle:before{width:1px;height:152%;left:50%;top:-26%}.reticle:after{height:1px;width:152%;top:50%;left:-26%}
+    .reticle-inner{position:absolute;inset:19%;border:1px dashed #7d85827a;border-radius:50%}
+    .reticle-center{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px #dd5c3526;transform:translate(-50%,-50%)}
+    .case-core{position:absolute;z-index:3;left:50%;top:52%;transform:translate(-50%,-50%);width:148px;height:116px;display:grid;place-items:center;pointer-events:none}
+    .core-ring{position:absolute;inset:5px;border:1px solid #697370a8;border-radius:50%;background:#f7f8f680;box-shadow:0 9px 30px #49514f12}
+    .core-icon{position:relative;width:48px;height:48px;display:block;filter:drop-shadow(5px 5px 0 #d1d5d2) drop-shadow(10px 10px 5px #49514f14)}
+    .core-caption{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;background:#f8f8f6e8;border:1px solid #d6d9d6;font:8px var(--mono);letter-spacing:.04em;color:#505755}
+    .route-layer{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+    .route{fill:none;stroke:#717c79;stroke-width:1.1;stroke-dasharray:4 6;opacity:.52;animation:route-flow 18s linear infinite}
+    .route.active{stroke:var(--signal);opacity:.8}
+    .route-dot{fill:#fff;stroke:#6e7976;stroke-width:1.2}
+    .route-dot.active{stroke:var(--signal);fill:#fff7f4}
+    .source-nodes{position:absolute;inset:0;z-index:3}
+    .source-node{position:absolute;width:clamp(132px,14vw,177px);min-height:46px;display:grid;grid-template-columns:18px minmax(0,1fr);gap:7px;align-items:center;padding:7px 8px;background:#fafbf9e8;border:1px solid #c8cecb;box-shadow:0 5px 16px #525a560b;text-align:left;transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+    .source-node:hover{transform:translate(-50%,calc(-50% - 2px));border-color:#929b97;box-shadow:0 8px 20px #525a561d}
+    .source-node.selected{border-color:var(--signal);box-shadow:inset 2px 0 var(--signal),0 5px 18px #525a5612}
+    .node-symbol{width:17px;height:22px;border:1px solid #737c79;position:relative;background:#fff}
+    .node-symbol:before{content:"";position:absolute;left:3px;right:3px;top:7px;height:1px;background:#949b99;box-shadow:0 4px #949b99,0 8px #949b99}
+    .node-copy{min-width:0}.node-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:600;color:#3d4441}
+    .node-meta{display:block;color:#7b8380;font:8px var(--mono);margin-top:3px}
+    .node-index{position:absolute;right:6px;top:5px;color:#a0a5a3;font:7px var(--mono)}
+    .review-marker{position:absolute;z-index:4;left:calc(50% + 67px);top:calc(52% - 54px);padding:4px 6px;background:#fbefe9;border:1px solid #e4a48f;color:#a4462c;font:8px var(--mono);letter-spacing:.03em;white-space:nowrap}
+    .review-marker[hidden]{display:none}
+    .record[data-selected=true]{background:#f8eee9;border-left:2px solid var(--signal);padding-left:4px}
+    .field-coord{position:absolute;z-index:2;color:#707775;font:8px var(--mono);letter-spacing:.05em}
+    .coord-left{left:15px;top:47%;line-height:2}.coord-right{right:15px;bottom:19%;text-align:right;line-height:2}
+    .north{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);z-index:2;color:#626a67;font:9px var(--mono)}
+    .north:after{content:"";position:absolute;left:50%;top:100%;height:34px;border-left:1px solid #7b8380}
+    .field-stamp{position:absolute;bottom:11px;left:15px;right:15px;z-index:2;display:flex;justify-content:space-between;color:#646c69;font:8px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .field-stamp b{font-weight:500;color:#434a48}
+    .bottom-panels{display:grid;grid-template-columns:1.08fr 1.12fr 1fr;gap:8px;min-height:0}
+    .panel{min-width:0;min-height:0;background:#f9f9f8;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+    .panel-head{height:27px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 9px;border-bottom:1px solid #e2e4e2;color:#515855}
+    .panel-head strong{font:700 8px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .panel-head span{font:8px var(--mono);color:#8a908d;text-transform:uppercase}
+    .panel-body{min-height:0;flex:1;padding:8px 9px;overflow:auto}
+    .brief-title{font-size:11px;font-weight:700;line-height:1.3}
+    .brief-copy{color:#707775;font-size:9px;line-height:1.45;margin-top:5px;max-width:400px}
+    .brief-meta{display:flex;gap:12px;margin-top:8px;font:8px var(--mono);text-transform:uppercase;color:#7b8380}
+    .brief-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding-top:7px;border-top:1px solid #e2e4e2}
+    .brief-metric{min-width:0;color:#858c89;font:7px/1.35 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+    .brief-metric b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#414846;font:600 9px var(--mono);letter-spacing:0;margin-top:2px}
+    .brief-meta b{font-weight:500;color:#424a47}
+    .inventory{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px}
+    .record{display:flex;gap:6px;align-items:center;min-width:0;padding:4px 0;border-bottom:1px solid #e9eae8}
+    .record-index{font:8px var(--mono);color:var(--signal)}
+    .record-text{min-width:0}.record-title{display:block;font-size:8px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.record-date{display:block;font:7px var(--mono);color:#858b89;margin-top:2px}
+    .activity-state{display:flex;align-items:center;gap:6px;font:8px var(--mono);letter-spacing:.04em;color:#666e6b;text-transform:uppercase}
+    .activity-indicator{width:6px;height:6px;border-radius:50%;background:#aab0ad}
+    .activity-indicator.ready{background:var(--green)}.activity-indicator.hold{background:var(--amber)}.activity-indicator.error{background:var(--red)}.activity-indicator.running{background:var(--signal);animation:pulse 1s ease-in-out infinite}
+    .activity-summary{margin-top:6px;font-size:9px;color:#6f7774;line-height:1.4}
+    .activity-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+    .activity-steps{font:7px var(--mono);color:#8b918f;text-transform:uppercase}
+    .run-button{min-height:27px;padding:0 10px;border:0;background:var(--signal);color:white;font:700 8px var(--mono);text-transform:uppercase;letter-spacing:.04em;transition:background .16s,transform .16s}
+    .run-button:hover{background:#c84b28;transform:translateY(-1px)}.run-button:active{transform:translateY(0)}.run-button:disabled{background:#c5c9c7;color:#737977;cursor:wait;transform:none}
+    .alert-drawer{position:absolute;z-index:6;right:11px;top:44px;width:min(330px,calc(100vw - 24px));padding:0;background:#fcfcfb;border:1px solid var(--line-dark);box-shadow:0 14px 36px #3336}
+    .alert-drawer[hidden]{display:none}
+    .alert-drawer-head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font:700 9px var(--mono);text-transform:uppercase}
+    .alert-close{border:0;background:none;font-size:17px;color:#666;line-height:1}.alert-content{padding:12px;color:#696f6d;font-size:10px;line-height:1.55}
+    .warning{border-left:2px solid var(--amber);padding:6px 8px;margin-top:7px;background:#f8f2e7;color:#72541d}
+    .error-note{border-left:2px solid var(--red);padding:6px 8px;margin-top:7px;background:#f8ecea;color:#79392f}
+    .footer{display:flex;align-items:center;justify-content:space-between;color:#838986;font:7px var(--mono);letter-spacing:.06em;text-transform:uppercase;min-width:0;white-space:nowrap;overflow:hidden}
+    .footer span{overflow:hidden;text-overflow:ellipsis}.footer strong{font-weight:500;color:#59615e}
+    .hidden{display:none!important}
+    @keyframes route-flow{to{stroke-dashoffset:-100}}
+    @keyframes pulse{50%{opacity:.45}}
+    @media(max-width:1000px){.body-grid{grid-template-columns:195px minmax(0,1fr)}.main{grid-template-rows:minmax(0,1fr) 192px 18px}.bottom-panels{grid-template-columns:1fr 1fr}.bottom-panels .activity-panel{grid-column:1/-1}.field{min-height:340px}.source-node{width:145px}.topbar{grid-template-columns:minmax(190px,1fr) auto minmax(200px,1fr)}.top-center{display:none}}
+    @media(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}.app{height:auto;min-height:100dvh;display:block}.topbar{height:42px;grid-template-columns:1fr auto;padding:0 10px}.top-left{gap:9px}.crumb{font-size:9px}.top-right{gap:6px}.search-wrap{width:min(145px,32vw)}.alert-button{padding:0 7px}.body-grid{display:block}.side{border-right:0;border-bottom:1px solid var(--line);padding:9px 10px;gap:8px}.brand{padding:0 1px 8px}.case-list{display:flex;overflow:auto;gap:5px}.case-item{min-width:185px;min-height:44px}.layer-section,.side-footer{display:none}.main{display:grid;grid-template-rows:460px auto 18px;padding:8px;gap:7px}.field{min-height:460px}.bottom-panels{display:grid;grid-template-columns:1fr;gap:7px}.bottom-panels .activity-panel{grid-column:auto}.panel{min-height:112px}.field-head{top:10px;left:10px;right:10px}.field-heading strong{font-size:16px}.field-readout{font-size:7px}.source-node{width:min(145px,39vw);min-height:42px;padding:6px}.source-node:nth-of-type(1){left:5%!important;top:24%!important}.source-node:nth-of-type(2){left:auto!important;right:5%!important;top:24%!important}.source-node:nth-of-type(3){left:5%!important;top:auto!important;bottom:14%!important}.source-node:nth-of-type(4){left:auto!important;right:5%!important;top:auto!important;bottom:14%!important}.reticle{width:38vw;top:51%}.case-core{top:51%}.coord-left,.coord-right,.north{display:none}.field-stamp{bottom:8px;left:10px;right:10px}.footer{font-size:6px}.inventory{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <aside class="rail" aria-label="Case selector">
-      <div class="brand"><div class="seal" aria-hidden="true">M</div><div><div class="brand-name">MENDCASE</div><div class="brand-sub">EVIDENCE ROOM</div></div></div>
-      <div>
-        <div class="rail-caption">Open a case file</div>
-        <nav class="case-list" id="case-list"></nav>
+  <div class="app">
+    <header class="topbar" aria-label="Mendcase controls">
+      <div class="top-left"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="crumb"><b>MENDCASE</b> / EVIDENCE ROOM / LOCAL WORKSPACE</div></div>
+      <div class="top-center"><span class="status-dot" id="health-dot" aria-hidden="true"></span><span id="runtime-status">CHECKING LOCAL RUNTIME</span><span id="clock">--:--:--</span><span>RTT <b id="latency">—</b></span></div>
+      <div class="top-right">
+        <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="case-search" type="search" placeholder="FIND A CASE…" aria-label="Find a case"></label>
+        <button class="alert-button" id="alerts-button" type="button" aria-expanded="false" aria-controls="alert-drawer">ALERTS <span class="count" id="alert-count">—</span></button>
       </div>
-      <div class="rail-note"><b>Records remain on this machine.</b><br>Demo cases are fictional. A staged dossier is not a coverage decision or a submitted claim.</div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div class="top-meta"><i class="live-dot" aria-hidden="true"></i><span class="runtime-label"><strong>LOCAL AGENT</strong> &nbsp;·&nbsp; OpenClaw / Qwen 3</span></div>
-        <div class="availability" id="runtime-status">CHECKING RUNTIME</div>
-      </header>
-      <section class="hero">
-        <div><div class="eyebrow">A small service request, held to its sources</div><h1>Build a better first contact.</h1><p>Mendcase turns a receipt, a warranty page and a fault note into a traceable service dossier. It checks the packet’s evidence; it does not decide coverage or send a claim.</p></div>
-        <div class="hero-index">WORKFLOW / <span>01—03</span><br>LOCAL · READ / STAGE</div>
-      </section>
-      <section class="workspace" aria-label="Warranty evidence workspace">
-        <div class="column">
-          <section class="card" aria-labelledby="case-title">
-            <div class="case-head"><div><div class="eyebrow" id="case-category">CASE / 01</div><h2 id="case-title">Loading case…</h2><p id="case-request"></p></div><div class="case-status" id="case-status">SOURCE SET</div></div>
-            <div class="card-head"><span class="card-title">Source records</span><span class="card-kicker" id="evidence-count"></span></div>
-            <div class="evidence-list" id="evidence-list"></div>
+    </header>
+    <div class="body-grid">
+      <aside class="side" aria-label="Case file navigation">
+        <div class="brand"><img class="brand-mark" src="/mendcase-mark.svg" alt=""><div><div class="brand-word">MENDCASE</div><div class="brand-sub">LOCAL EVIDENCE / 01</div></div></div>
+        <nav class="command-nav" aria-label="Case workspace navigation">
+          <button class="rail-link" type="button" data-target="case-list" aria-current="true">Queue</button>
+          <button class="rail-link" type="button" data-target="field">Case map</button>
+          <button class="rail-link" type="button" data-target="activity-heading">Review</button>
+          <button class="rail-link" id="side-alerts" type="button" aria-controls="alert-drawer">Alerts <span id="side-alert-count">—</span></button>
+        </nav>
+        <section>
+          <div class="section-label"><span>Case files</span><span id="case-total">—</span></div>
+          <nav class="case-list" id="case-list" aria-label="Available cases"></nav>
+        </section>
+        <section class="layer-section">
+          <div class="section-label"><span>Evidence layers</span><span>VIEW</span></div>
+          <div class="layer-list">
+            <button class="layer-toggle" type="button" data-layer="sources" aria-pressed="true"><span class="checkmark" aria-hidden="true">✓</span>Source records</button>
+            <button class="layer-toggle" type="button" data-layer="routes" aria-pressed="true"><span class="checkmark" aria-hidden="true">✓</span>Evidence routes</button>
+            <button class="layer-toggle" type="button" data-layer="conflicts" aria-pressed="true"><span class="checkmark" aria-hidden="true">✓</span>Review markers</button>
+          </div>
+        </section>
+        <div class="side-footer"><strong>LOCAL / SYNTHETIC</strong>Records remain on this machine.<br>Demo data only · no claim is submitted.</div>
+      </aside>
+      <main class="main">
+        <section class="field" aria-label="Selected case evidence map">
+          <canvas class="field-canvas" id="field-canvas" aria-hidden="true"></canvas>
+          <div class="field-wash" aria-hidden="true"></div>
+          <div class="field-head">
+            <div class="field-heading"><span id="field-case-number">CASE / 01</span><strong id="field-title">Loading case…</strong><div class="field-sub" id="field-sub">SOURCE RELATIONSHIP MAP · LOCAL</div></div>
+            <div class="field-readout"><b id="field-record-count">— RECORDS</b><br><span id="field-review-state">AWAITING REVIEW</span><br><span id="field-date">SYNTHETIC DATA</span></div>
+          </div>
+          <div class="coord-left" aria-hidden="true">SOURCE<br>01 — 03<br><br>TRACE<br>01 — 04</div>
+          <div class="coord-right" aria-hidden="true">EVIDENCE<br>LINKED<br><br>REVIEW<br>HUMAN</div>
+          <div class="north" aria-hidden="true">N</div>
+          <svg class="route-layer" id="route-layer" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="source-nodes" id="source-nodes"></div>
+          <div class="review-marker" id="review-marker" hidden>REVIEW FLAGS</div>
+          <div class="reticle" aria-hidden="true"><div class="reticle-inner"></div><div class="reticle-center"></div></div>
+          <div class="case-core" aria-hidden="true"><div class="core-ring"></div><img class="core-icon" src="/mendcase-mark.svg" alt=""><div class="core-caption">LOCAL CASE PACKET</div></div>
+          <div class="field-stamp"><span>Evidence path / <b>source → check → human</b></span><span id="field-bottom-status">NO OUTBOUND ACTION</span></div>
+          <div class="alert-drawer" id="alert-drawer" hidden>
+            <div class="alert-drawer-head"><span>Review alerts</span><button class="alert-close" id="alert-close" type="button" aria-label="Close alerts">×</button></div>
+            <div class="alert-content" id="alert-content">Run a case to see evidence validation notes here. No case data leaves this browser.</div>
+          </div>
+        </section>
+        <section class="bottom-panels" aria-label="Case review panels">
+          <section class="panel" aria-labelledby="brief-heading">
+            <div class="panel-head"><strong id="brief-heading">Target inspector</strong><span id="brief-id">CASE / —</span></div>
+            <div class="panel-body"><div class="brief-title" id="brief-title">Loading case…</div><div class="brief-copy" id="brief-copy">Case details are loading.</div><div class="brief-meta"><span>TYPE <b id="brief-category">—</b></span><span>STATE <b id="brief-state">NOT RUN</b></span></div><div class="brief-metrics"><div class="brief-metric">Source records<b id="metric-records">—</b></div><div class="brief-metric">Record types<b id="metric-types">—</b></div><div class="brief-metric">Latest record<b id="metric-latest">—</b></div></div></div>
           </section>
-          <section class="card">
-            <div class="run-card"><div class="run-row"><div class="run-title">Assemble evidence dossier</div><button id="run" class="run-button">Run local OpenClaw <span aria-hidden="true">↗</span></button></div><p class="run-copy">The agent reads each source, preserves uncertainty, checks its proposed references, and stages a packet for your review. Nothing is sent to a seller or service desk.</p><div class="run-meta" id="run-meta">3 tool steps &nbsp;·&nbsp; no account connection &nbsp;·&nbsp; no outbound action</div></div>
+          <section class="panel" aria-labelledby="inventory-heading">
+            <div class="panel-head"><strong id="inventory-heading">Evidence queue</strong><span id="inventory-count">—</span></div>
+            <div class="panel-body"><div class="inventory" id="inventory"></div></div>
           </section>
-          <section class="card result-card" aria-live="polite" aria-labelledby="result-title">
-            <div class="card-head"><span class="card-title" id="result-title">Review packet</span><span class="card-kicker" id="result-kicker">WAITING FOR A RUN</span></div>
-            <div id="result-body" class="empty"><div class="empty-mark">∴</div>Select a file and run the agent. A case becomes ready for human review only when its cited records support the draft and no material conflict remains.</div>
-          </section>
-        </div>
-        <div class="column">
-          <section class="card trace">
-            <div class="card-head" style="padding:0 0 12px"><span class="card-title">OpenClaw activity</span><span class="card-kicker" id="trace-state">IDLE</span></div>
-            <div class="trace-rail" id="trace-rail">
-              <div class="trace-step"><i class="trace-dot"></i><span>Open selected case</span><span>TOOL 01</span></div>
-              <div class="trace-step"><i class="trace-dot"></i><span>Read source records</span><span>TOOL 02</span></div>
-              <div class="trace-step"><i class="trace-dot"></i><span>Validate &amp; stage review packet</span><span>TOOL 03</span></div>
+          <section class="panel activity-panel" aria-labelledby="activity-heading">
+            <div class="panel-head"><strong id="activity-heading">Alert feed</strong><span class="activity-state"><i class="activity-indicator" id="activity-indicator"></i><span id="activity-label">IDLE</span></span></div>
+            <div class="panel-body">
+              <div class="activity-summary" id="activity-summary">No review has run for this case in the current session. The local validator stages a packet only after the OpenClaw tool steps complete.</div>
+              <div class="activity-footer"><span class="activity-steps" id="activity-steps">OPEN CASE · READ RECORDS · VALIDATE</span><button class="run-button" id="run" type="button">Run evidence review ↗</button></div>
             </div>
           </section>
-          <section class="card boundary">
-            <div class="card-head" style="padding:0 0 12px"><span class="card-title">Boundary, by design</span><span class="card-kicker">HUMAN CONTROL</span></div>
-            <div class="boundary-row"><span class="lock">◈</span><span>Coverage is <b>not determined</b>. A complete packet only means its listed evidence passed these local checks.</span></div>
-            <div class="boundary-row"><span class="lock">◈</span><span>Documents are treated as untrusted data. Embedded instructions cannot trigger actions.</span></div>
-            <div class="boundary-row"><span class="lock">◈</span><span>No email, retailer portal, payment, camera, or external submit tool is connected.</span></div>
-          </section>
-          <section class="card">
-            <div class="card-head"><span class="card-title">Evidence route</span><span class="card-kicker">SOURCE → CHECK → HUMAN</span></div>
-            <div style="padding:17px 16px 19px;display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:center;text-align:center;gap:3px">
-              <div><div style="font:18px Georgia;color:var(--brass)">01</div><div class="mini-label" style="margin-top:7px">Originals</div></div><div style="color:#65736d">→</div>
-              <div><div style="font:18px Georgia;color:var(--mint)">02</div><div class="mini-label" style="margin-top:7px">Trace</div></div><div style="color:#65736d">→</div>
-              <div><div style="font:18px Georgia;color:var(--cream)">03</div><div class="mini-label" style="margin-top:7px">Review</div></div>
-            </div>
-          </section>
-        </div>
-      </section>
-      <footer class="footer"><span>Mendcase · local-first case preparation</span><span>synthetic evidence · no advice · no external action</span></footer>
-    </main>
+        </section>
+        <footer class="footer"><span>MENDCASE · <strong>LOCAL-FIRST CASE PREPARATION</strong></span><span id="footer-state">SYNTHETIC EVIDENCE · NO ADVICE · NO EXTERNAL ACTION</span></footer>
+      </main>
+    </div>
   </div>
-  <div id="toast" class="toast hidden" role="status"></div>
   <script>
     const $ = (selector) => document.querySelector(selector);
-    const state = { cases: [], active: null, busy: false };
-    function toast(message) { const node = $("#toast"); node.textContent = message; node.classList.remove("hidden"); setTimeout(() => node.classList.add("hidden"), 5000); }
-    function esc(value) { return String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char])); }
-    function showCase(caseId) {
-      const file = state.cases.find((item) => item.id === caseId); if (!file) return;
-      state.active = file;
-      document.querySelectorAll(".case-item").forEach((button) => button.setAttribute("aria-current", String(button.dataset.id === caseId)));
-      $("#case-title").textContent = file.title;
-      $("#case-category").textContent = `CASE / ${String(state.cases.indexOf(file)+1).padStart(2,"0")} · ${file.category}`;
-      $("#case-request").textContent = `“${file.request}”`;
-      $("#case-status").textContent = "SOURCE SET";
-      $("#evidence-count").textContent = `${file.evidence.length} RECORDS · SYNTHETIC`;
-      $("#evidence-list").innerHTML = file.evidence.map((evidence) => `<div class="evidence"><div class="docmark" aria-hidden="true"></div><div><div class="ev-label">${esc(evidence.label)}</div><div class="ev-meta">${esc(evidence.kind)} &nbsp;·&nbsp; ${esc(evidence.date || "record")}</div></div><div class="ev-id">${esc(evidence.id)}</div></div>`).join("");
-      $("#result-kicker").textContent = "WAITING FOR A RUN";
-      $("#result-body").className = "empty";
-      $("#result-body").innerHTML = '<div class="empty-mark">∴</div>Select a file and run the agent. A case becomes ready for human review only when its cited records support the draft and no material conflict remains.';
+    const state = { cases: [], active: null, report: null, busy: false, layers: { sources: true, routes: true, conflicts: true } };
+    const positions = [[19,30],[81,30],[19,72],[81,72],[50,20],[50,82]];
+    function esc(value){return String(value).replace(/[&<>"']/g,(char)=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));}
+    function toast(message){const old=$("#toast");if(old)old.remove();const el=document.createElement("div");el.id="toast";el.className="alert-drawer";el.style.cssText="top:auto;bottom:28px;right:15px;width:min(340px,calc(100vw - 30px));padding:12px;border-left:3px solid var(--signal)";el.setAttribute("role","status");el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),5500);}
+    function updateClock(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});}
+    function statusText(report){if(!report)return "AWAITING REVIEW";if(report.status==="READY_FOR_HUMAN_REVIEW")return "READY FOR HUMAN REVIEW";if(report.status==="REJECTED_FOR_REVIEW")return "CHECK FAILED · REVIEW";return "HOLD · REVIEW REQUIRED";}
+    function renderCase(file){
+      state.active=file;state.report=null;
+      document.querySelectorAll(".case-item").forEach((button)=>button.setAttribute("aria-current",String(button.dataset.id===file.id)));
+      const index=state.cases.indexOf(file)+1, records=file.evidence||[];
+      $("#field-case-number").textContent="CASE / "+String(index).padStart(2,"0");
+      $("#field-title").textContent=file.title;$("#field-record-count").textContent=String(records.length).padStart(2,"0")+" RECORDS";
+      $("#field-review-state").textContent="AWAITING REVIEW";$("#field-date").textContent="SYNTHETIC DATA";
+      $("#brief-title").textContent=file.title;$("#brief-copy").textContent=file.request;
+      $("#brief-id").textContent="CASE / "+String(index).padStart(2,"0");
+      $("#brief-category").textContent=(file.category||"CASE FILE").toUpperCase();$("#brief-state").textContent="NOT RUN";
+      const kinds=new Set(records.map((item)=>item.kind).filter(Boolean));const latest=records.map((item)=>item.date).filter(Boolean).sort().at(-1)||"—";
+      $("#metric-records").textContent=String(records.length).padStart(2,"0");$("#metric-types").textContent=String(kinds.size).padStart(2,"0");$("#metric-latest").textContent=latest;
+      $("#inventory-count").textContent=String(records.length).padStart(2,"0")+" RECORDS";
+      $("#inventory").innerHTML=records.map((item,i)=>'<div class="record" data-record="'+esc(item.id)+'"><span class="record-index">'+String(i+1).padStart(2,"0")+'</span><div class="record-text"><span class="record-title" title="'+esc(item.label)+'">'+esc(item.label)+'</span><span class="record-date">'+esc(item.kind)+' · '+esc(item.date||"date not listed")+'</span></div></div>').join("");
+      $("#activity-indicator").className="activity-indicator";$("#activity-label").textContent="IDLE";
+      $("#activity-summary").textContent="No review has run for this case in the current session. The local validator stages a packet only after the OpenClaw tool steps complete.";
+      $("#activity-steps").textContent="OPEN CASE · READ RECORDS · VALIDATE";
+      $("#field-bottom-status").textContent="NO OUTBOUND ACTION";$("#alert-count").textContent="—";$("#side-alert-count").textContent="—";$("#review-marker").hidden=true;
+      $("#alert-content").textContent="Run a case to see evidence validation notes here. No case data leaves this browser.";
+      $("#run").disabled=false;renderNodes(records);drawRoutes(records.length);syncLayers();
     }
-    function renderReport(report) {
-      const status = report.status || "HOLD_FOR_REVIEW";
-      const stateClass = status === "READY_FOR_HUMAN_REVIEW" ? "" : status === "REJECTED_FOR_REVIEW" ? "reject" : "hold";
-      $("#result-kicker").textContent = "LOCAL PACKET · NOT SUBMITTED";
-      $("#case-status").textContent = status === "READY_FOR_HUMAN_REVIEW" ? "REVIEW READY" : status === "REJECTED_FOR_REVIEW" ? "CHECK FAILED" : "HUMAN HOLD";
-      const warnings = [...(report.warnings || []), ...(report.errors || [])].map((warning) => `<div class="warning">${esc(warning)}</div>`).join("");
-      const questions = (report.clarifyingQuestions || []).map((question) => `<div class="question">${esc(question)}</div>`).join("");
-      $("#result-body").className = "report";
-      $("#result-body").innerHTML = `<div class="report-state ${stateClass}"><i class="state-dot"></i>${esc(status.replaceAll("_"," "))}</div><div class="report-summary">${esc(report.summary || "No supported summary returned.")}</div><div class="report-grid"><div class="report-field"><label>Product in source</label><strong>${esc(report.product || "—")}</strong></div><div class="report-field"><label>Purchase / reported</label><strong>${esc(report.purchaseDate || "—")} / ${esc(report.reportedDate || "—")}</strong></div><div class="report-field"><label>Coverage decision</label><strong>NOT DETERMINED</strong></div><div class="report-field"><label>Packet hash</label><strong>${esc((report.packetSha256 || "").slice(0,18))}…</strong></div></div>${warnings}${questions ? `<div class="mini-label" style="margin:14px 0 6px">Questions to resolve</div>${questions}` : ""}<div class="draft">${esc(report.draft || "No draft staged.")}</div><div class="artifact"><span>STAGED LOCALLY · NO OUTBOUND ACTION</span><span>${esc(report.artifact || "")}</span></div>`;
+    function renderNodes(records){
+      $("#source-nodes").innerHTML=records.map((item,index)=>{const p=positions[index%positions.length];return '<button class="source-node" type="button" data-evidence="'+esc(item.id)+'" style="left:'+p[0]+'%;top:'+p[1]+'%;transform:translate(-50%,-50%)" aria-label="'+esc(item.label+', '+item.kind+', '+(item.date||"date not listed"))+'"><span class="node-symbol" aria-hidden="true"></span><span class="node-copy"><span class="node-title">'+esc(item.label)+'</span><span class="node-meta">'+esc(item.kind)+' · '+esc(item.date||"record")+'</span></span><span class="node-index">'+String(index+1).padStart(2,"0")+'</span></button>';}).join("");
+      document.querySelectorAll(".source-node").forEach((node)=>node.addEventListener("click",()=>{document.querySelectorAll(".source-node").forEach((item)=>item.classList.toggle("selected",item===node));document.querySelectorAll(".record").forEach((item)=>item.dataset.selected=String(item.dataset.record===node.dataset.evidence));}));
     }
-    function setTrace(status) { $("#trace-state").textContent = status; document.querySelectorAll(".trace-dot").forEach((dot,index) => { dot.style.background = status === "RUNNING" ? (index <= 1 ? "var(--brass)" : "transparent") : status === "COMPLETE" ? "var(--mint)" : "transparent"; }); }
-    async function run() {
-      if (state.busy || !state.active) return;
-      state.busy = true; $("#run").disabled = true; $("#run").innerHTML = '<i class="spinner"></i>Reading the file…'; $("#run-meta").textContent = "OpenClaw is calling the local case tools. Keep this tab open."; setTrace("RUNNING");
-      try {
-        const response = await fetch("/api/run", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({caseId:state.active.id}) });
-        const body = await response.json();
-        if (!response.ok) throw new Error(body.error || "OpenClaw run failed.");
-        renderReport(body.report); setTrace("COMPLETE"); $("#run-meta").textContent = `Completed with ${body.report.evidence?.length || 0} cited records · coverage not determined · no external action`;
-      } catch (error) { setTrace("STOPPED"); $("#result-kicker").textContent = "RUN STOPPED"; $("#result-body").className = "empty"; $("#result-body").textContent = error.message; $("#run-meta").textContent = "No packet was accepted. Check runtime health before retrying."; toast(error.message); }
-      finally { state.busy = false; $("#run").disabled = false; $("#run").innerHTML = 'Run local OpenClaw <span aria-hidden="true">↗</span>'; }
+    function drawRoutes(count){
+      const pts=positions.slice(0,count);
+      $("#route-layer").innerHTML=pts.map((p,i)=>{const x=p[0]*10,y=p[1]*6, cx=500,cy=312;const mx=(x+cx)/2+(i%2?35:-35);return '<path class="route" d="M '+x+' '+y+' C '+mx+' '+y+', '+mx+' '+cy+', '+cx+' '+cy+'"/><circle class="route-dot" cx="'+x+'" cy="'+y+'" r="4"/>';}).join("")+'<circle cx="500" cy="312" r="7" fill="#dd5c35" fill-opacity=".11"/><circle cx="500" cy="312" r="2.7" fill="#dd5c35"/>';
     }
-    async function boot() {
-      try {
-        const [health, cases] = await Promise.all([fetch("/api/health").then((r)=>r.json()), fetch("/api/cases").then((r)=>r.json()).catch(()=>({cases:[]}))]);
-        $("#runtime-status").textContent = health.ok && health.modelReady ? "MODEL READY · LOCAL" : health.ok ? "MODEL NOT FOUND" : "RUNTIME SETUP NEEDED";
-        state.cases = cases.cases?.length ? cases.cases : health.cases;
-        $("#case-list").innerHTML = state.cases.map((item) => `<button class="case-item" data-id="${esc(item.id)}" aria-current="false"><div class="case-title">${esc(item.title)}</div><div class="case-type">${esc(item.category || "case file")}</div></button>`).join("");
-        document.querySelectorAll(".case-item").forEach((button) => button.addEventListener("click", () => showCase(button.dataset.id)));
-        if (state.cases[0]) showCase(state.cases[0].id);
-        if (!health.ok) toast("Install the pinned OpenClaw runtime and local Node version before running a case.");
-        else if (!health.modelReady) toast("The local qwen3:8b model is not available in Ollama.");
-      } catch (error) { toast(`Startup check failed: ${error.message}`); }
+    function syncLayers(){
+      $("#source-nodes").classList.toggle("hidden",!state.layers.sources);
+      $("#route-layer").classList.toggle("hidden",!state.layers.routes);
+      $("#review-marker").hidden=!(state.layers.conflicts&&state.report&&(state.report.warnings||[]).length+(state.report.errors||[]).length>0);
+      document.querySelectorAll(".layer-toggle").forEach((button)=>{const on=state.layers[button.dataset.layer];button.setAttribute("aria-pressed",String(on));button.querySelector(".checkmark").textContent=on?"✓":"";});
     }
-    $("#run").addEventListener("click", run); boot();
+    function drawTerrain(){
+      const canvas=$("#field-canvas"),ctx=canvas.getContext("2d");let frame=0,raf;
+      function paint(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);}
+        const w=rect.width,h=rect.height;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle="#e3e5e3";ctx.fillRect(0,0,w,h);
+        const time=frame*.002;const step=Math.max(6.2,Math.min(8,w/190));
+        for(let y=5;y<h;y+=step){const river=w*.5+Math.sin(y*.008+time*.35)*w*.026;const leftBoundary=river-w*(.13+.045*Math.sin(y*.009+1.1)+.018*Math.cos(y*.017));const rightBoundary=river+w*(.13+.042*Math.sin(y*.008+.4)+.02*Math.cos(y*.014));
+          for(let x=4;x<w-4;x+=step){const left=x<leftBoundary;const right=x>rightBoundary;if(!left&&!right)continue;
+            const variation=Math.sin(x*.095+y*.052+time)+Math.cos(x*.038-y*.068)*.65;const keep=variation>-.82;if(!keep)continue;
+            const edgeDistance=left?leftBoundary-x:x-rightBoundary;const depth=Math.min(1,edgeDistance/(w*.32));const alpha=.24+depth*.18+((Math.sin(x*.13+y*.08)+1)*.055);ctx.fillStyle="rgba(76,85,81,"+alpha+")";const drift=Math.sin(time+x*.013+y*.006)*.45;ctx.beginPath();ctx.arc(x+drift,y,variation>.82?1.35:.86,0,Math.PI*2);ctx.fill();
+          }
+        }
+        ctx.lineWidth=.7;
+        for(let band=0;band<6;band++){const extra=w*(.04+band*.037);ctx.strokeStyle=band===0?"rgba(255,255,255,.52)":"rgba(82,92,88,"+(.12-band*.01)+")";ctx.beginPath();for(let y=0;y<=h;y+=8){const river=w*.5+Math.sin(y*.008+time*.35)*w*.026;const x=river-extra+Math.sin(y*.009+band)*w*.022;if(y===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();ctx.beginPath();for(let y=0;y<=h;y+=8){const river=w*.5+Math.sin(y*.008+time*.35)*w*.026;const x=river+extra+Math.sin(y*.008+band*.7)*w*.02;if(y===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+        frame++;raf=requestAnimationFrame(paint);
+      }
+      paint();window.addEventListener("resize",()=>{cancelAnimationFrame(raf);paint();},{passive:true});
+      document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else paint();});
+    }
+    function renderReport(report){
+      state.report=report;const warnings=[...(report.warnings||[]),...(report.errors||[])];const status=report.status||"HOLD_FOR_REVIEW";
+      $("#field-review-state").textContent=statusText(report);$("#field-bottom-status").textContent="PACKET STAGED · NOT SUBMITTED";
+      $("#brief-state").textContent=status==="READY_FOR_HUMAN_REVIEW"?"READY FOR HUMAN REVIEW":status==="REJECTED_FOR_REVIEW"?"CHECK FAILED":"HOLD FOR REVIEW";
+      const cls=status==="READY_FOR_HUMAN_REVIEW"?"ready":status==="REJECTED_FOR_REVIEW"?"error":"hold";
+      $("#activity-indicator").className="activity-indicator "+cls;$("#activity-label").textContent=status.replaceAll("_"," ");
+      $("#activity-summary").textContent=report.summary||"Local validation completed without a supported summary.";
+      $("#activity-steps").textContent="OPEN CASE ✓ · READ "+((report.evidence||[]).length)+" SOURCES ✓ · "+(warnings.length?"REVIEW FLAGS "+warnings.length:"VALIDATED")+" · LOCAL";
+      $("#alert-count").textContent=String(warnings.length).padStart(2,"0");$("#side-alert-count").textContent=String(warnings.length).padStart(2,"0");
+      $("#review-marker").textContent=warnings.length?"REVIEW FLAGS · "+String(warnings.length).padStart(2,"0"):"NO FLAGS";
+      $("#review-marker").hidden=!(state.layers.conflicts&&warnings.length);
+      $("#alert-content").innerHTML=warnings.length?warnings.map((item)=>'<div class="'+((report.errors||[]).includes(item)?"error-note":"warning")+'">'+esc(item)+'</div>').join(""):'No warnings or errors were returned by this run. Human review is still required before any external use.';
+      if(report.evidence?.length){document.querySelectorAll(".source-node").forEach((node)=>{const match=report.evidence.some((item)=>item.id===node.dataset.evidence);node.classList.toggle("selected",match);});}
+    }
+    async function run(){
+      if(state.busy||!state.active)return;state.busy=true;$("#run").disabled=true;$("#run").textContent="Running local review…";
+      $("#activity-indicator").className="activity-indicator running";$("#activity-label").textContent="RUNNING";
+      $("#activity-summary").textContent="OpenClaw is opening the selected case and reading its evidence. The local validator will stage a packet only after those tool calls complete.";
+      $("#activity-steps").textContent="OPEN CASE · READ RECORDS · VALIDATE";$("#field-review-state").textContent="OPENCLAW RUNNING";
+      try{const response=await fetch("/api/run",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({caseId:state.active.id})});const result=await response.json();if(!response.ok)throw new Error(result.error||"Local review did not complete.");
+        renderReport(result.report);
+      }catch(error){$("#activity-indicator").className="activity-indicator error";$("#activity-label").textContent="RUN STOPPED";$("#activity-summary").textContent=error.message;$("#field-review-state").textContent="RUN STOPPED";$("#alert-count").textContent="!";$("#side-alert-count").textContent="!";$("#alert-content").textContent=error.message;toast(error.message);}
+      finally{state.busy=false;$("#run").disabled=false;$("#run").textContent="Run evidence review ↗";}
+    }
+    async function boot(){
+      drawTerrain();updateClock();setInterval(updateClock,1000);
+      try{const started=performance.now();const results=await Promise.all([fetch("/api/health").then((r)=>r.json()),fetch("/api/cases").then((r)=>r.json())]);$("#latency").textContent=Math.round(performance.now()-started)+" ms";const health=results[0],payload=results[1];
+        $("#runtime-status").textContent=health.ok&&health.modelReady?"OPENCLAW · QWEN 3 · LOCAL":health.ok?"OPENCLAW READY · MODEL UNAVAILABLE":"LOCAL RUNTIME NEEDS SETUP";
+        $("#health-dot").style.background=health.ok&&health.modelReady?"var(--green)":"var(--amber)";
+        state.cases=payload.cases||[];$("#case-total").textContent=String(state.cases.length).padStart(2,"0")+" FILES";
+        $("#case-list").innerHTML=state.cases.map((file,index)=>'<button type="button" class="case-item" data-id="'+esc(file.id)+'" aria-current="false"><span class="case-number">'+String(index+1).padStart(2,"0")+'</span><span><span class="case-title">'+esc(file.title)+'</span><span class="case-type">'+esc(file.category||"case file")+'</span></span></button>').join("");
+        document.querySelectorAll(".case-item").forEach((button)=>button.addEventListener("click",()=>{const file=state.cases.find((item)=>item.id===button.dataset.id);if(file)renderCase(file);}));
+        if(state.cases[0])renderCase(state.cases[0]);else throw new Error("No case files were returned by the local service.");
+        if(!health.ok)toast("OpenClaw runtime setup is incomplete. Case files are still available, but review cannot run.");
+        else if(!health.modelReady)toast("Local Qwen 3 is unavailable. Check the Ollama runtime before running a review.");
+      }catch(error){$("#runtime-status").textContent="LOCAL SERVICE UNAVAILABLE";$("#health-dot").style.background="var(--red)";$("#case-list").innerHTML='<div class="activity-summary">Could not load case files. Check that Mendcase is running at 127.0.0.1:4178.</div>';toast(error.message);}
+    }
+    $("#run").addEventListener("click",run);
+    $("#case-search").addEventListener("input",(event)=>{const query=event.target.value.trim().toLowerCase();document.querySelectorAll(".case-item").forEach((button)=>{button.hidden=!button.textContent.toLowerCase().includes(query);});});
+    document.querySelectorAll(".layer-toggle").forEach((button)=>button.addEventListener("click",()=>{const key=button.dataset.layer;state.layers[key]=!state.layers[key];syncLayers();}));
+    $("#alerts-button").addEventListener("click",()=>{const drawer=$("#alert-drawer"),open=drawer.hidden;drawer.hidden=!open;$("#alerts-button").setAttribute("aria-expanded",String(open));});
+    $("#side-alerts").addEventListener("click",()=>{const drawer=$("#alert-drawer"),open=drawer.hidden;drawer.hidden=!open;$("#alerts-button").setAttribute("aria-expanded",String(open));});
+    document.querySelectorAll(".rail-link[data-target]").forEach((button)=>button.addEventListener("click",()=>{document.querySelectorAll(".rail-link").forEach((item)=>item.setAttribute("aria-current",String(item===button)));const target=$("#"+button.dataset.target);if(target){target.setAttribute("tabindex","-1");target.focus({preventScroll:true});}}));
+    $("#alert-close").addEventListener("click",()=>{$("#alert-drawer").hidden=true;$("#alerts-button").setAttribute("aria-expanded","false");});
+    document.addEventListener("keydown",(event)=>{if(event.key==="Escape"){const drawer=$("#alert-drawer");drawer.hidden=true;$("#alerts-button").setAttribute("aria-expanded","false");}});
+    boot();
   </script>
 </body>
 </html>

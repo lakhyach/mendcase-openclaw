@@ -127,6 +127,9 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname === "/favicon.svg") {
     return send(res, 200, fs.readFileSync(path.join(root, "public", "favicon.svg"), "utf8"), "image/svg+xml; charset=utf-8");
   }
+  if (req.method === "GET" && url.pathname === "/mendcase-mark.svg") {
+    return send(res, 200, fs.readFileSync(path.join(root, "public", "mendcase-mark.svg"), "utf8"), "image/svg+xml; charset=utf-8");
+  }
   if (req.method === "GET" && url.pathname === "/api/health") {
     const modelPath = path.join(root, ".runtime", "openclaw.json");
     let modelReady = false;
@@ -141,7 +144,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { cases: ids.map((id) => {
       const summary = loadCase(id);
       const records = readEvidence(id, summary.evidence.map((item) => item.id)).evidence;
-      return { ...summary, evidence: records.map(({ id: evidenceId, kind, label, date }) => ({ id: evidenceId, kind, label, date })) };
+      return { ...summary, id: summary.caseId, evidence: records.map(({ id: evidenceId, kind, label, date }) => ({ id: evidenceId, kind, label, date })) };
     }) });
   }
   if (req.method === "POST" && url.pathname === "/api/run") {
