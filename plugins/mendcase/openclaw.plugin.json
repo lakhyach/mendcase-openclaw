@@ -1,0 +1,9 @@
+{
+  "id": "mendcase",
+  "name": "Mendcase Evidence Tools",
+  "description": "Read synthetic warranty case records and validate an evidence packet without submitting anything.",
+  "categories": ["other"],
+  "contracts": { "tools": ["mendcase_open_case", "mendcase_read_evidence", "mendcase_evaluate_packet"] },
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}
