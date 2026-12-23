@@ -25,7 +25,7 @@ Requirements:
 - Ollama with `qwen3:8b` downloaded and available on `127.0.0.1:11434`
 
 ```sh
-npm ci
+npm install
 ollama pull qwen3:8b
 npm start
 ```
