@@ -1,0 +1,22 @@
+{
+  "name": "mendcase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first OpenClaw workflow for building evidence-backed appliance service dossiers.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "check": "node --check src/server.mjs && node --check src/case-engine.mjs && node --check plugins/mendcase/index.mjs"
+  },
+  "dependencies": {
+    "openclaw": "2026.12.18",
+    "typebox": "1.4.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.18"
+  },
+  "engines": {
+    "node": ">=24.24.0"
+  }
+}
